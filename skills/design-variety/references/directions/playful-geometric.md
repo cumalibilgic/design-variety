@@ -13,14 +13,19 @@
 | Night Toy | `#1B1535` | `#FFF4E0` | `#FFC93C` | `#FF5C8A` | 16.0:1 | 11.3:1 |
 
 Accent is for large text, borders and fills (>= 3:1). Body text always uses `text`.
+Briefs also add `surface`, `muted` (>= 4.5:1) and `line`.
 
-## Fonts (Google Fonts)
+Generated palettes (OKLCH): themes light/dark; harmonies triadic, complementary, split-complementary.
 
-- display **Fredoka** + body **Nunito**
-- display **Baloo 2** + body **Quicksand**
-- display **Rubik** + body **Rubik**
+## Fonts (Google Fonts, with fallback)
 
-## Tokens
+- display **Fredoka** (sans) + body **Figtree** (sans)
+- display **Baloo 2** (sans) + body **Quicksand** (sans)
+- display **Rubik** (sans) + body **Rubik** (sans)
+- display **Titan One** (display-sans) + body **Lexend** (sans)
+- display **Chewy** (display-sans) + body **Mulish** (sans)
+
+## Shape tokens
 
 | Token | Value |
 |---|---|
@@ -46,11 +51,36 @@ Accent is for large text, borders and fills (>= 3:1). Body text always uses `tex
 - Squiggle SVG underline under key words
 - Buttons that wobble on hover
 
-## Layouts that fit
+## Components
+
+- **button**: Chunky pill with 3px outline and hard shadow; wobbles on hover, squashes on press
+- **card**: Outlined blob or rounded block, rotated -2..3deg, each a different palette color
+- **nav**: Pill tabs with outlines; the active one is filled and slightly rotated
+- **form**: Big rounded inputs with 3px outlines; success shows a sticker
+- **table**: Rounded outlined container, zebra rows in tinted palette colors
+
+**Voice:** Cheerful and jokey; short exclamations allowed; speak to the user as 'you'.
+
+**Imagery:** Simple SVG blobs, circles, squiggles and stickers; no stock photos, no emoji icons.
+
+## Skeletons that fit (wireframes in ../skeletons.md)
 
 - **overlap**: Overlapping layers: cards that overlap the hero and each other, slight rotation
 - **bands**: Full-bleed horizontal bands of alternating color, each with a different internal layout
 - **bento**: Bento grid with deliberately unequal tiles (never a uniform card grid)
+- **zigzag-offset**: Staggered rows that alternate sides and change width; a connecting line runs between them
+- **hud-frame**: Full-bleed scene with a heads-up display: content in the four corners and edges
+
+## Backgrounds that fit (CSS in ../backgrounds.md)
+
+- **color-bands**: Sections alternate bg / surface / accent as full-bleed bands (set on sections, not body).
+- **dot-grid**: Small dots on a 24px grid, like engineering paper.
+- **checker**: A small, low-contrast checkerboard.
+- **sunburst**: Conic rays from a point above the hero, very low contrast.
+
+**Type scales:** perfect-fourth (1.333), perfect-fifth (1.5)
+
+**Densities:** regular, uneven
 
 ## Motion
 
@@ -58,62 +88,68 @@ Bouncy: cubic-bezier(.34,1.56,.64,1), 250-400ms
 
 ## CSS starter
 
-Uses the first palette (Sunny) and first font pair; swap in the brief's choices.
-
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-```
+First palette (Sunny), first font pair, first scale, density and background. Your brief's `design-contract/tokens.css` replaces this.
 
 ```css
+/* design-variety contract: playful-geometric / Sunny / seed None
+   Binding: no colors, fonts, radii or shadows outside these tokens. */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Figtree:wght@400;700&display=swap");
+
 :root {
   --bg: #FFF1C9;
+  --surface: #F6E5B5;
   --text: #1F1A3D;
-  --accent: #E8431F;          /* large text, borders, fills only */
-  --on-accent: #1F1A3D;      /* text on accent-filled buttons */
-  --secondary: #3D5AFE;       /* decorative / muted, never body text */
-  --font-display: "Fredoka", sans-serif;
-  --font-body: "Nunito", sans-serif;
+  --muted: #67648D;
+  --accent: #E8431F;
+  --on-accent: #000000;
+  --secondary: #3D5AFE;
+  --line: #CABD96;
+  --font-display: "Fredoka", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Figtree", "Avenir Next", "Segoe UI", sans-serif;
+  --step--2: clamp(0.633rem, 0.743rem - 0.122vw, 0.714rem);
+  --step--1: clamp(0.844rem, 0.846rem - 0.002vw, 0.845rem);
+  --step-0: clamp(1.000rem, 0.956rem + 0.188vw, 1.125rem);
+  --step-1: clamp(1.183rem, 1.072rem + 0.475vw, 1.500rem);
+  --step-2: clamp(1.400rem, 1.189rem + 0.900vw, 1.999rem);
+  --step-3: clamp(1.656rem, 1.301rem + 1.515vw, 2.665rem);
+  --step-4: clamp(1.960rem, 1.399rem + 2.392vw, 3.552rem);
+  --step-5: clamp(2.318rem, 1.468rem + 3.630vw, 4.735rem);
+  --step-6: clamp(2.743rem, 1.487rem + 5.361vw, 6.312rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --section: clamp(4rem, 8vw, 7rem);
+  --measure: 68ch;
+  --leading: 1.6;
   --radius: 20px;
   --border: 3px solid var(--text);
   --shadow: 4px 4px 0 var(--text);
-  --space: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --h-case: none;
+  --h-weight: 700;
+  --h-tracking: 0;
+  --h-leading: 1.05;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); color: var(--text); }
-body { margin: 0; font-family: var(--font-body); line-height: 1.6; font-size: 1.0625rem; }
+body { margin: 0; min-height: 100vh; font-family: var(--font-body); font-size: var(--step-0); line-height: var(--leading); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--h-weight); text-transform: var(--h-case);
+  letter-spacing: var(--h-tracking); line-height: var(--h-leading); margin: 0 0 .4em; }
+h1 { font-size: var(--step-5); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+small, .small { font-size: var(--step--1); }
+p { max-width: var(--measure); }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .2em; }
 ::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  text-transform: none;
-  letter-spacing: 0;
-  line-height: 1.05;
-  margin: 0 0 .4em;
-}
-h1 { font-size: clamp(2.75rem, 1.2rem + 7vw, 7.5rem); }
-h2 { font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem); }
-
-.card {
-  background: var(--bg);
-  border: var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: var(--space);
-}
-
-.btn {
-  font: inherit; font-family: var(--font-display);
-  background: var(--accent); color: var(--on-accent);
-  border: var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: .8em 1.4em; cursor: pointer;
-  text-transform: none; letter-spacing: 0;
-}
-.btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* background system: color-bands (Sections alternate bg / surface / accent as full-bleed bands (set on sections, not body).) */
+body { background: var(--bg); }
+main > section:nth-of-type(3n+2) { background: var(--surface); }
+main > section:nth-of-type(3n) { background: var(--accent); color: var(--on-accent); }
 ```

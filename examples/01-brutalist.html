@@ -1,64 +1,146 @@
 <!DOCTYPE html>
-<!-- Brief: python3 skills/design-variety/scripts/seed.py --direction brutalist --type landing --seed 11 -->
+<!-- Brief: python3 skills/design-variety/scripts/seed.py --direction brutalist --type landing --palette curated --skeleton marquee-grid --background hatch --seed 6 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KARGA - brutalist</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<title>Karga Coffee - brutalist</title>
 <style>
-  :root { --bg:#FFE600; --text:#000; --accent:#D00000; --on-accent:#FFE600;
-    --font-display:"Bricolage Grotesque","Archivo Black",Impact,sans-serif;
-    --font-body:"Space Mono","DejaVu Sans Mono",monospace;
-    --border:3px solid var(--text); --shadow:6px 6px 0 var(--text); }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font-body); line-height:1.55; }
-  ::selection { background:var(--accent); color:var(--on-accent); }
-  .strip { border-bottom:var(--border); overflow:hidden; white-space:nowrap; background:var(--text); color:var(--bg); padding:8px 0; font-weight:700; }
-  .strip span { display:inline-block; animation: slide 22s linear infinite; padding-left:100%; }
-  @keyframes slide { to { transform: translateX(-100%); } }
-  nav { display:flex; justify-content:space-between; padding:18px 32px; border-bottom:var(--border); font-weight:700; text-transform:uppercase; }
-  nav a { color:inherit; text-decoration:none; margin-left:24px; } nav a:hover { background:var(--text); color:var(--bg); }
-  .poster { padding:40px 32px 56px; border-bottom:var(--border); }
-  .idx { font-weight:700; }
-  h1 { font-family:var(--font-display); text-transform:uppercase; font-weight:700; letter-spacing:-.02em; line-height:1.02;
-       font-size:clamp(4rem, 17vw, 17rem); margin:12px 0 28px; }
-  h1 em { font-style:normal; color:var(--accent); }
-  .row { display:flex; gap:32px; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; }
-  .row p { max-width:34ch; margin:0; }
-  .btn { font:inherit; font-family:var(--font-display); font-weight:700; text-transform:uppercase; font-size:1.3rem;
-         background:var(--accent); color:var(--on-accent); border:var(--border); box-shadow:var(--shadow); padding:.7em 1.3em;
-         cursor:pointer; transition:none; }
-  .btn:active { transform:translate(6px,6px); box-shadow:0 0 0 var(--text); }
-  .btn:focus-visible { outline:3px solid var(--text); outline-offset:4px; }
-  .grid { display:grid; grid-template-columns: 2fr 1fr 1fr; }
-  .cell { padding:28px 32px; border-right:var(--border); border-bottom:var(--border); }
-  .cell:last-child { border-right:0; }
-  .cell h2 { font-family:var(--font-display); text-transform:uppercase; font-size:2rem; line-height:.95; margin:6px 0 10px; letter-spacing:-.02em; }
-  .cell.dark { background:var(--text); color:var(--bg); } .cell.dark .idx { color:var(--accent); background:var(--bg); padding:0 6px; }
-  footer { padding:20px 32px; font-weight:700; text-transform:uppercase; display:flex; justify-content:space-between; }
-  @media (max-width:800px){ .grid{grid-template-columns:1fr} .cell{border-right:0} }
-  @media (prefers-reduced-motion:reduce){ .strip span{animation:none; padding-left:0} }
+/* dv:tokens:start */
+/* design-variety contract: brutalist / Hazard / seed 6
+   Binding: no colors, fonts, radii or shadows outside these tokens. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&family=Space+Mono:wght@400;700&display=swap");
+
+:root {
+  --bg: #FFE600;
+  --surface: #F2DA00;
+  --text: #000000;
+  --muted: #575757;
+  --accent: #D00000;
+  --on-accent: #FFE600;
+  --secondary: #000000;
+  --line: #C6B200;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Space Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  --step--2: clamp(0.500rem, 0.656rem - 0.173vw, 0.615rem);
+  --step--1: clamp(0.750rem, 0.796rem - 0.052vw, 0.784rem);
+  --step-0: clamp(1.000rem, 0.956rem + 0.188vw, 1.125rem);
+  --step-1: clamp(1.275rem, 1.130rem + 0.620vw, 1.688rem);
+  --step-2: clamp(1.626rem, 1.307rem + 1.361vw, 2.531rem);
+  --step-3: clamp(2.073rem, 1.466rem + 2.590vw, 3.797rem);
+  --step-4: clamp(2.643rem, 1.568rem + 4.586vw, 5.695rem);
+  --step-5: clamp(3.369rem, 1.548rem + 7.773vw, 8.543rem);
+  --step-6: clamp(4.296rem, 1.297rem + 12.798vw, 12.814rem);
+  --space-1: 0.1875rem;
+  --space-2: 0.375rem;
+  --space-3: 0.75rem;
+  --space-4: 1.125rem;
+  --space-5: 1.875rem;
+  --space-6: 3rem;
+  --section: clamp(2rem, 4vw, 3.5rem);
+  --measure: 80ch;
+  --leading: 1.45;
+  --radius: 0;
+  --border: 3px solid var(--text);
+  --shadow: 6px 6px 0 var(--text);
+  --h-case: uppercase;
+  --h-weight: 700;
+  --h-tracking: -0.02em;
+  --h-leading: 0.95;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); }
+body { margin: 0; min-height: 100vh; font-family: var(--font-body); font-size: var(--step-0); line-height: var(--leading); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--h-weight); text-transform: var(--h-case);
+  letter-spacing: var(--h-tracking); line-height: var(--h-leading); margin: 0 0 .4em; }
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+small, .small { font-size: var(--step--1); }
+p { max-width: var(--measure); }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .2em; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* background system: hatch (Thin 45deg hatching, like an engraving or a print shop proof.) */
+body { background-color: var(--bg);
+  background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--text) 7%, transparent) 0 1px, transparent 1px 9px); }
+/* dv:tokens:end */
+</style>
+<style>
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3);
+         padding: var(--space-3) var(--space-4); border-bottom: var(--border); text-transform: uppercase; font-weight: 700; background: var(--bg); }
+  .top a { color: inherit; text-decoration: none; margin-right: var(--space-3); padding: 0 .2em; }
+  .top a:hover, .top a:focus-visible { background: var(--text); color: var(--bg); }
+  h1.marquee { margin: 0; overflow: hidden; white-space: nowrap; border-bottom: var(--border); background: var(--bg);
+               font-size: calc(var(--step-6) * 2.1); letter-spacing: -.035em; line-height: .86; }
+  h1.marquee > span { display: inline-block; padding: var(--space-4) 0 var(--space-3); animation: run 30s linear infinite; }
+  h1.marquee em { font-style: normal; color: var(--accent); }
+  @keyframes run { to { transform: translateX(-50%); } }
+  .meta { display: grid; grid-template-columns: repeat(12, 1fr); border-bottom: var(--border); background: var(--bg); }
+  .meta > * { padding: var(--space-3) var(--space-4); border-right: var(--border); text-transform: uppercase; font-weight: 700; }
+  .meta > :last-child { border-right: 0; }
+  .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s2 { grid-column: span 2; }
+  .s5 { grid-column: span 5; } .s7 { grid-column: span 7; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); }
+  .cell { padding: var(--space-4); border-right: var(--border); border-bottom: var(--border); }
+  .cell:nth-child(4), .cell:last-child { border-right: 0; }
+  .idx { font-weight: 700; }
+  .cell h2 { font-size: var(--step-3); margin: var(--space-2) 0 var(--space-3); }
+  .num { font-family: var(--font-display); font-weight: 700; font-size: var(--step-4); line-height: .85; display: block; }
+  .ink { background: var(--text); color: var(--bg); }
+  .ink .idx { background: var(--accent); color: var(--on-accent); padding: 0 .35em; }
+  .paper { background: var(--bg); }
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 4.5rem 1fr; padding: var(--space-3) 0; border-top: var(--border); }
+  ol.steps li::before { content: "[0" counter(s) "]"; font-weight: 700; }
+  .redblock { background: var(--accent); color: var(--on-accent); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); }
+  .redblock h2 { color: var(--on-accent); }
+  .btn { font: inherit; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: var(--step-2);
+         background: var(--bg); color: var(--text); border: var(--border); box-shadow: var(--shadow);
+         padding: .55em 1.1em; cursor: pointer; align-self: flex-start; min-height: 44px; }
+  .btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--text); }
+  .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-3) var(--space-4);
+           text-transform: uppercase; font-weight: 700; background: var(--bg); }
+  @media (max-width: 860px) {
+    .grid, .meta { grid-template-columns: 1fr; }
+    .grid > *, .meta > * { grid-column: auto; border-right: 0; }
+    h1.marquee { font-size: calc(var(--step-6) * 1.4); }
+  }
 </style>
 </head>
 <body>
-  <div class="strip"><span>FRESH ROASTED MONDAYS * NO PODS * NO NONSENSE * FRESH ROASTED MONDAYS * NO PODS * NO NONSENSE *</span></div>
-  <nav><div>Karga/Coffee</div><div><a href="#">Beans</a><a href="#">Plans</a><a href="#">Roastery</a></div></nav>
-  <section class="poster">
-    <div class="idx">[00] SMALL-BATCH COFFEE SUBSCRIPTION</div>
-    <h1>Coffee, <em>no&nbsp;fluff.</em></h1>
-    <div class="row">
-      <p>We roast on Monday. We ship on Tuesday. You drink it before it gets old. That's the whole business.</p>
-      <button class="btn">Start my box &rarr;</button>
-    </div>
-  </section>
-  <section class="grid">
-    <div class="cell"><div class="idx">[01]</div><h2>Roasted to order</h2><p>Your bag doesn't exist until you do. 48 hours from drum to doorstep, 12 oz at a time.</p></div>
-    <div class="cell dark"><div class="idx">[02]</div><h2>Pay the farmer</h2><p>Direct trade. 41% of every bag goes back to origin.</p></div>
-    <div class="cell"><div class="idx">[03]</div><h2>Quit anytime</h2><p>One button. No call. No guilt trip.</p></div>
-  </section>
-  <footer><span>Karga Coffee Roasters</span><span>Est. 2019 / Izmir</span></footer>
+  <header class="top"><span>[K] Karga/Coffee</span>
+    <nav aria-label="Main"><a href="#beans">Beans</a><a href="#plan">Plan</a><a href="#roastery">Roastery</a></nav></header>
+
+  <h1 class="marquee"><span>Coffee, <em>no&nbsp;fluff.</em> * Roasted Monday * Coffee, <em>no&nbsp;fluff.</em> * Roasted Monday *&nbsp;</span></h1>
+
+  <div class="meta">
+    <span class="s3">[A] Roast: Mon</span><span class="s3">[B] Ship: Tue</span>
+    <span class="s4">[C] 12 oz / 340 g, whole or ground</span><span class="s2">Izmir</span>
+  </div>
+
+  <main class="grid">
+    <section class="cell s2 paper" id="beans"><span class="idx">[01]</span><span class="num">48h</span><p>Drum to doorstep.</p></section>
+    <section class="cell s5"><span class="idx">[02]</span><h2>Roasted to order</h2>
+      <p>Your bag does not exist until you order it. We roast in 15 kg batches every Monday at 6 a.m. and seal it before lunch.</p></section>
+    <section class="cell s3 ink"><span class="idx">[03]</span><h2>Pay the farmer</h2><p>41% of every bag goes back to origin. Receipts on request.</p></section>
+    <section class="cell s2 paper"><span class="idx">[04]</span><span class="num">0</span><p>Pods. Ever.</p></section>
+    <section class="cell s7 paper" id="plan"><span class="idx">[05]</span><h2>How it works</h2>
+      <ol class="steps">
+        <li>Pick a roast: light, middle or the dark one we pretend not to like.</li>
+        <li>Pick a rhythm: every week, every two weeks, or whenever you press the button.</li>
+        <li>Drink it within 21 days. After that it is just brown water.</li>
+        <li>Quit with one button. No call, no survey, no guilt trip.</li>
+      </ol></section>
+    <section class="cell s5 redblock" id="roastery"><div><span class="idx">[06]</span><h2>14 &euro; a bag. Shipping included.</h2>
+      <p>That is the price. There is no premium tier.</p></div>
+      <button class="btn" type="button">Start my box -&gt;</button></section>
+  </main>
+
+  <footer><span>Karga Coffee Roasters</span><span>Est. 2019 / Alsancak, Izmir</span><span>[07] Back to top</span></footer>
 </body>
 </html>

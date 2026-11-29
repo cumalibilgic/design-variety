@@ -1,0 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+body { font-family: "Roboto", sans-serif; }
+.card { font-family: system-ui, -apple-system, sans-serif; border-radius: 16px; }
+.note { color: hsl(220 30% 40%); background: #12ab34; border: 1px solid rgb(10, 20, 30); }

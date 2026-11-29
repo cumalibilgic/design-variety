@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>design-variety: same product, different directions</title>
+<style>
+  body { margin: 0; background: #16181d; color: #e8e6e1; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { max-width: 1280px; margin: 0 auto; padding: 48px 24px 8px; }
+  h1 { font-size: 2.4rem; margin: 0 0 8px; } header p { color: #a9adb6; max-width: 70ch; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 32px; }
+  .card { background: #1f2229; border: 1px solid #2f333d; padding: 20px; }
+  .card h2 { margin: 0 0 12px; font-size: 1.3rem; color: #7cf2d4; } .card:first-child h2 { color: #ff6b6b; }
+  .shots { display: grid; grid-template-columns: 1fr 96px; gap: 12px; align-items: start; }
+  .shots img { width: 100%; display: block; border: 1px solid #3a3f4b; }
+  .sws { display: flex; gap: 6px; margin: 12px 0 4px; } .sw { width: 28px; height: 28px; border: 1px solid #555; display: inline-block; }
+  dl { display: grid; grid-template-columns: 7rem 1fr; gap: 2px 12px; margin: 8px 0; } dt { color: #8b909a; } dd { margin: 0; }
+  pre { white-space: pre-wrap; font-size: .78rem; color: #a9adb6; background: #16181d; padding: 8px; }
+  .bad { color: #ffb3b3; } code { color: #e8e6e1; }
+</style></head><body>
+<header><h1>Same product, same prompt, 7 briefs</h1>
+<p>A coffee subscription built without the skill (first card) and from 7 <code>seed.py</code> commands.
+Every skill-built page passes <code>lint_design.py</code> against its own contract. Desktop at 1440px, mobile at 375px.
+Regenerate with <code>python docs/make_comparison.py</code>.</p></header>
+<main>
+<article class="card">
+  <h2>Default AI look</h2>
+  <div class="shots"><a href="../examples/00-default-ai.html"><img src="screenshots/00-default-ai.png" alt="Default AI look at 1440px" loading="lazy"></a>
+    <img class="m" src="screenshots/00-default-ai-375.png" alt="Default AI look at 375px" loading="lazy"></div>
+  <p class="bad">Without the skill: Inter, purple-blue gradient, centered hero, three equal cards, emoji icons. <code>lint_design.py</code> reports 5 errors.</p>
+</article>
+<article class="card">
+  <h2>brutalist</h2>
+  <div class="shots"><a href="../examples/01-brutalist.html"><img src="screenshots/01-brutalist.png" alt="brutalist at 1440px" loading="lazy"></a>
+    <img class="m" src="screenshots/01-brutalist-375.png" alt="brutalist at 375px" loading="lazy"></div>
+  <p class="sws"><span class="sw" style="background:#FFE600" title="bg #FFE600"></span><span class="sw" style="background:#F2DA00" title="surface #F2DA00"></span><span class="sw" style="background:#000000" title="text #000000"></span><span class="sw" style="background:#D00000" title="accent #D00000"></span><span class="sw" style="background:#000000" title="secondary #000000"></span></p><dl><dt>Palette</dt><dd>Hazard (curated)</dd><dt>Fonts</dt><dd>Bricolage Grotesque / Space Mono</dd><dt>Skeleton</dt><dd>marquee-grid</dd><dt>Background</dt><dd>hatch</dd><dt>Scale</dt><dd>perfect-fifth, compact</dd></dl><pre>python3 skills/design-variety/scripts/seed.py --direction brutalist --type landing --palette curated --skeleton marquee-grid --background hatch --seed 6</pre>
+</article>
+<article class="card">
+  <h2>editorial</h2>
+  <div class="shots"><a href="../examples/02-editorial.html"><img src="screenshots/02-editorial.png" alt="editorial at 1440px" loading="lazy"></a>
+    <img class="m" src="screenshots/02-editorial-375.png" alt="editorial at 375px" loading="lazy"></div>
+  <p class="sws"><span class="sw" style="background:#121212" title="bg #121212"></span><span class="sw" style="background:#1C1C1C" title="surface #1C1C1C"></span><span class="sw" style="background:#EDE8DC" title="text #EDE8DC"></span><span class="sw" style="background:#E8B04B" title="accent #E8B04B"></span><span class="sw" style="background:#6F6A5E" title="secondary #6F6A5E"></span></p><dl><dt>Palette</dt><dd>Ink Night (curated)</dd><dt>Fonts</dt><dd>DM Serif Display / DM Sans</dd><dt>Skeleton</dt><dd>magazine-grid</dd><dt>Background</dt><dd>paper-grain</dd><dt>Scale</dt><dd>perfect-fourth, airy</dd></dl><pre>python3 skills/design-variety/scripts/seed.py --direction editorial --type landing --palette curated --skeleton magazine-grid --background paper-grain --seed 8</pre>
+</article>
+<article class="card">
+  <h2>dark-luxe</h2>
+  <div class="shots"><a href="../examples/03-dark-luxe.html"><img src="screenshots/03-dark-luxe.png" alt="dark-luxe at 1440px" loading="lazy"></a>
+    <img class="m" src="screenshots/03-dark-luxe-375.png" alt="dark-luxe at 375px" loading="lazy"></div>
+  <p class="sws"><span class="sw" style="background:#14090C" title="bg #14090C"></span><span class="sw" style="background:#201216" title="surface #201216"></span><span class="sw" style="background:#F0E3D8" title="text #F0E3D8"></span><span class="sw" style="background:#C9A27A" title="accent #C9A27A"></span><span class="sw" style="background:#3A1A22" title="secondary #3A1A22"></span></p><dl><dt>Palette</dt><dd>Bordeaux (curated)</dd><dt>Fonts</dt><dd>Italiana / Work Sans</dd><dt>Skeleton</dt><dd>filmstrip</dd><dt>Background</dt><dd>vignette-grain</dd><dt>Scale</dt><dd>golden, airy</dd></dl><pre>python3 skills/design-variety/scripts/seed.py --direction dark-luxe --type landing --palette curated --skeleton filmstrip --background vignette-grain --seed 6</pre>
+</article>
+<article class="card">
+  <h2>playful-geometric</h2>
+  <div class="shots"><a href="../examples/04-playful-geometric.html"><img src="screenshots/04-playful-geometric.png" alt="playful-geometric at 1440px" loading="lazy"></a>
+    <img class="m" src="screenshots/04-playful-geometric-375.png" alt="playful-geometric at 375px" loading="lazy"></div>
+  <p class="sws"><span class="sw" style="background:#FFE3EC" title="bg #FFE3EC"></span><span class="sw" style="background:#F7D6E1" title="surface #F7D6E1"></span><span class="sw" style="background:#2B1B3D" title="text #2B1B3D"></span><span class="sw" style="background:#D61F69" title="accent #D61F69"></span><span class="sw" style="background:#00B8A9" title="secondary #00B8A9"></span></p><dl><dt>Palette</dt><dd>Candy (curated)</dd><dt>Fonts</dt><dd>Rubik / Rubik</dd><dt>Skeleton</dt><dd>bento</dd><dt>Background</dt><dd>dot-grid</dd><dt>Scale</dt><dd>perfect-fourth, regular</dd></dl><pre>python3 skills/design-variety/scripts/seed.py --direction playful-geometric --type landing --palette curated --skeleton bento --background dot-grid --seed 9</pre>
+</article>
+<article class="card">
+  <h2>retro-terminal</h2>
+  <div class="shots"><a href="../examples/05-retro-terminal.html"><img src="screenshots/05-retro-terminal.png" alt="retro-terminal at 1440px" loading="lazy"></a>
+    <img class="m" src="screenshots/05-retro-terminal-375.png" alt="retro-terminal at 375px" loading="lazy"></div>
+  <p class="sws"><span class="sw" style="background:#110703" title="bg #110703"></span><span class="sw" style="background:#1D1007" title="surface #1D1007"></span><span class="sw" style="background:#E8D3C5" title="text #E8D3C5"></span><span class="sw" style="background:#E38700" title="accent #E38700"></span><span class="sw" style="background:#957558" title="secondary #957558"></span></p><dl><dt>Palette</dt><dd>Generated orange monochrome (generated)</dd><dt>Fonts</dt><dd>Silkscreen / Martian Mono</dd><dt>Skeleton</dt><dd>terminal-stream</dd><dt>Background</dt><dd>scanlines</dd><dt>Scale</dt><dd>perfect-fourth, regular</dd></dl><pre>python3 skills/design-variety/scripts/seed.py --direction retro-terminal --type landing --palette generated --skeleton terminal-stream --background scanlines --seed 2</pre>
+</article>
+<article class="card">
+  <h2>risograph</h2>
+  <div class="shots"><a href="../examples/06-risograph.html"><img src="screenshots/06-risograph.png" alt="risograph at 1440px" loading="lazy"></a>
+    <img class="m" src="screenshots/06-risograph-375.png" alt="risograph at 375px" loading="lazy"></div>
+  <p class="sws"><span class="sw" style="background:#FFF4F4" title="bg #FFF4F4"></span><span class="sw" style="background:#FAE5E7" title="surface #FAE5E7"></span><span class="sw" style="background:#2E1C1E" title="text #2E1C1E"></span><span class="sw" style="background:#D43559" title="accent #D43559"></span><span class="sw" style="background:#008D61" title="secondary #008D61"></span></p><dl><dt>Palette</dt><dd>Generated crimson split-complementary (generated)</dd><dt>Fonts</dt><dd>Anybody / Work Sans</dd><dt>Skeleton</dt><dd>overlap</dd><dt>Background</dt><dd>halftone</dd><dt>Scale</dt><dd>perfect-fifth, regular</dd></dl><pre>python3 skills/design-variety/scripts/seed.py --direction risograph --type landing --palette generated --light --skeleton overlap --background halftone --seed 11</pre>
+</article>
+<article class="card">
+  <h2>wayfinding</h2>
+  <div class="shots"><a href="../examples/07-wayfinding.html"><img src="screenshots/07-wayfinding.png" alt="wayfinding at 1440px" loading="lazy"></a>
+    <img class="m" src="screenshots/07-wayfinding-375.png" alt="wayfinding at 375px" loading="lazy"></div>
+  <p class="sws"><span class="sw" style="background:#00553A" title="bg #00553A"></span><span class="sw" style="background:#006344" title="surface #006344"></span><span class="sw" style="background:#FFFFFF" title="text #FFFFFF"></span><span class="sw" style="background:#FFD23F" title="accent #FFD23F"></span><span class="sw" style="background:#8FD1B0" title="secondary #8FD1B0"></span></p><dl><dt>Palette</dt><dd>Highway (curated)</dd><dt>Fonts</dt><dd>Big Shoulders Display / Public Sans</dd><dt>Skeleton</dt><dd>split</dd><dt>Background</dt><dd>duotone-split</dd><dt>Scale</dt><dd>perfect-fourth, regular</dd></dl><pre>python3 skills/design-variety/scripts/seed.py --direction wayfinding --type landing --skeleton split --background duotone-split --seed 4</pre>
+</article>
+</main></body></html>
