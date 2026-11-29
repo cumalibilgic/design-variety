@@ -206,6 +206,10 @@ class Linter:
             colors = {k: v for k, v in self.c["palette"].items() if isinstance(v, str) and v.startswith("#")}
         self.colors = {k: norm_hex(v) for k, v in colors.items()}
         self.allowed = set(self.colors.values()) | {"#000000", "#FFFFFF"} if colors else set()
+        if self.allowed:  # literal colors inside the contract's own shape tokens are allowed too
+            tok_text = " ".join(str(v) for v in (self.c.get("tokens") or {}).values())
+            self.allowed |= {norm_hex(m.group(0)) for m in HEX.finditer(tok_text)}
+            self.allowed |= {rgb_hex(m) for m in RGB.finditer(tok_text)}
         fonts = (self.c.get("contract") or {}).get("fonts") or (
             [self.c["fonts"]["display"], self.c["fonts"]["body"]] if self.c.get("fonts") else [])
         self.fonts = [f for f in fonts if f]

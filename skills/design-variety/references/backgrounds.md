@@ -75,7 +75,7 @@ Accent halftone dots that fade out across the top of the page.
 - **Directions:** comic-pop, risograph
 
 ```css
-body { background-color: var(--bg); }
+body { background-color: var(--bg); position: relative; isolation: isolate; }
 body::before { content: ''; position: fixed; inset: 0 0 55% 0; pointer-events: none; z-index: -1;
   background-image: radial-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 30%, transparent 32%);
   background-size: 14px 14px;

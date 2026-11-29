@@ -131,7 +131,7 @@ First palette (Pop), first font pair, first scale, density and background. Your 
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); color: var(--text); }
-body { margin: 0; font-family: var(--font-body); font-size: var(--step-0); line-height: var(--leading); }
+body { margin: 0; min-height: 100vh; font-family: var(--font-body); font-size: var(--step-0); line-height: var(--leading); }
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--h-weight); text-transform: var(--h-case);
   letter-spacing: var(--h-tracking); line-height: var(--h-leading); margin: 0 0 .4em; }
 h1 { font-size: var(--step-4); }
@@ -145,7 +145,7 @@ a { color: inherit; text-decoration-color: var(--accent); text-underline-offset:
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 /* background system: halftone (Accent halftone dots that fade out across the top of the page.) */
-body { background-color: var(--bg); }
+body { background-color: var(--bg); position: relative; isolation: isolate; }
 body::before { content: ''; position: fixed; inset: 0 0 55% 0; pointer-events: none; z-index: -1;
   background-image: radial-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 30%, transparent 32%);
   background-size: 14px 14px;

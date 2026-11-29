@@ -71,7 +71,7 @@ def css_tokens(b):
         "",
         "*, *::before, *::after { box-sizing: border-box; }",
         "html { background: var(--bg); color: var(--text); }",
-        "body { margin: 0; font-family: var(--font-body); font-size: var(--step-0); line-height: var(--leading); }",
+        "body { margin: 0; min-height: 100vh; font-family: var(--font-body); font-size: var(--step-0); line-height: var(--leading); }",
         "h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--h-weight); text-transform: var(--h-case);",
         "  letter-spacing: var(--h-tracking); line-height: var(--h-leading); margin: 0 0 .4em; }",
         f"h1 {{ font-size: var(--step-{roles['h1']}); }}",

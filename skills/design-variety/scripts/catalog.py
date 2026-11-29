@@ -482,7 +482,7 @@ BACKGROUNDS = {
         "name": "Halftone fade",
         "description": "Accent halftone dots that fade out across the top of the page.",
         "cost": "medium",
-        "css": "body { background-color: var(--bg); }\n"
+        "css": "body { background-color: var(--bg); position: relative; isolation: isolate; }\n"
                "body::before { content: ''; position: fixed; inset: 0 0 55% 0; pointer-events: none; z-index: -1;\n"
                "  background-image: radial-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 30%, transparent 32%);\n"
                "  background-size: 14px 14px;\n"
