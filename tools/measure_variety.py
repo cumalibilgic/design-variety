@@ -50,7 +50,8 @@ def axes(b):
     shape = b.get("shape") or {}
     return {
         "direction": b["direction"],
-        "palette": p.get("name"),
+        # generated palettes share a descriptive name, so identify them by their colors
+        "palette": p.get("name") if p.get("source", "curated") == "curated" else p["bg"] + p["accent"],
         "accent_hue": hue_family(p["accent"]),
         "bg_hue": hue_family(p["bg"]),
         "theme": b["theme"],

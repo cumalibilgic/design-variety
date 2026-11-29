@@ -2,7 +2,7 @@
 
 | Direction | Theme(s) | Best for | Vibe |
 |---|---|---|---|
-| [brutalist](brutalist.md) | light | landing, tool, portfolio, blog | Raw, blunt, honest. Looks like a printed tool, not a startup. |
+| [brutalist](brutalist.md) | dark/light | landing, tool, portfolio, blog, community | Raw, blunt, honest. Looks like a printed tool, not a startup. |
 | [editorial](editorial.md) | dark/light | blog, landing, portfolio, ecommerce | Magazine / newspaper. Typography is the design. |
 | [swiss](swiss.md) | dark/light | landing, dashboard, tool, portfolio | International Typographic Style. Grid, hierarchy, objectivity. |
 | [retro-terminal](retro-terminal.md) | dark | tool, dashboard, landing, game, community | CRT / hacker terminal. Functional nostalgia. |
@@ -22,3 +22,6 @@
 | [seventies-warm](seventies-warm.md) | dark/light | landing, ecommerce, blog, community | 70s warm: rounded type, earthy oranges, stripes and sunbursts. |
 | [comic-pop](comic-pop.md) | light | game, community, landing, ecommerce | Comic book panels, halftone, speech bubbles. |
 | [newsprint](newsprint.md) | light | blog, landing, tool, community | Broadsheet newspaper: columns, rules, mastheads. |
+| [risograph](risograph.md) | dark/light | landing, portfolio, community, ecommerce, blog | Risograph print: two spot inks, overprint, misregistration, grain. |
+| [wayfinding](wayfinding.md) | dark/light | tool, dashboard, landing, community, ecommerce | Airport / transit signage: color-coded zones, arrows, huge legible type. |
+| [scholarly](scholarly.md) | dark/light | blog, landing, tool, portfolio, community | Academic paper / research journal: footnotes, figures, calm authority. |

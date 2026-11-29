@@ -12,14 +12,18 @@
 | Halftone | `#FFFFFF` | `#111111` | `#E01E5A` | `#08A8A3` | 18.9:1 | 4.7:1 |
 
 Accent is for large text, borders and fills (>= 3:1). Body text always uses `text`.
+Briefs also add `surface`, `muted` (>= 4.5:1) and `line`.
 
-## Fonts (Google Fonts)
+Generated palettes (OKLCH): themes light; harmonies complementary, triadic.
 
-- display **Bangers** + body **Comic Neue**
-- display **Luckiest Guy** + body **Nunito**
-- display **Anton** + body **Rubik**
+## Fonts (Google Fonts, with fallback)
 
-## Tokens
+- display **Bangers** (display-sans) + body **Comic Neue** (sans)
+- display **Luckiest Guy** (display-sans) + body **Patrick Hand** (hand)
+- display **Anton** (display-sans) + body **Rubik** (sans)
+- display **Titan One** (display-sans) + body **Kalam** (hand)
+
+## Shape tokens
 
 | Token | Value |
 |---|---|
@@ -45,11 +49,34 @@ Accent is for large text, borders and fills (>= 3:1). Body text always uses `tex
 - Starburst badge (clip-path star) for the primary call to action
 - Halftone dots fading across the hero background
 
-## Layouts that fit
+## Components
+
+- **button**: Starburst or chunky outlined block with hard shadow; POW-scale on press
+- **card**: A comic panel with a caption box in the top-left corner
+- **nav**: Caption boxes ('MEANWHILE...') as links
+- **form**: Speech bubble fields; errors as a 'thought bubble'
+- **table**: Panel grid with thick borders; header in a caption box
+
+**Voice:** Narration boxes and sound effects; energetic, second person.
+
+**Imagery:** Halftone, starbursts, speech bubbles, action lines in SVG/CSS.
+
+## Skeletons that fit (wireframes in ../skeletons.md)
 
 - **bento**: Bento grid with deliberately unequal tiles (never a uniform card grid)
 - **overlap**: Overlapping layers: cards that overlap the hero and each other, slight rotation
 - **magazine-grid**: Magazine grid: one large lead story, mixed-size secondary items, dateline strip
+- **hud-frame**: Full-bleed scene with a heads-up display: content in the four corners and edges
+
+## Backgrounds that fit (CSS in ../backgrounds.md)
+
+- **halftone**: Accent halftone dots that fade out across the top of the page.
+- **sunburst**: Conic rays from a point above the hero, very low contrast.
+- **flat**: One solid color. Character comes from type and layout, not the background.
+
+**Type scales:** perfect-fifth (1.5), golden (1.618)
+
+**Densities:** regular, compact
 
 ## Motion
 
@@ -57,62 +84,70 @@ Punchy: scale(1.06) with 120ms; shake on error
 
 ## CSS starter
 
-Uses the first palette (Pop) and first font pair; swap in the brief's choices.
-
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-```
+First palette (Pop), first font pair, first scale, density and background. Your brief's `design-contract/tokens.css` replaces this.
 
 ```css
+/* design-variety contract: comic-pop / Pop / seed None
+   Binding: no colors, fonts, radii or shadows outside these tokens. */
+@import url("https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap");
+
 :root {
   --bg: #FFF3B0;
+  --surface: #F6E796;
   --text: #111111;
-  --accent: #D90429;          /* large text, borders, fills only */
-  --on-accent: #FFF3B0;      /* text on accent-filled buttons */
-  --secondary: #0057B8;       /* decorative / muted, never body text */
-  --font-display: "Bangers", sans-serif;
-  --font-body: "Comic Neue", sans-serif;
+  --muted: #686868;
+  --accent: #D90429;
+  --on-accent: #FFF3B0;
+  --secondary: #0057B8;
+  --line: #CABF7D;
+  --font-display: "Bangers", Impact, "Arial Narrow Bold", sans-serif;
+  --font-body: "Comic Neue", "Avenir Next", "Segoe UI", sans-serif;
+  --step--2: clamp(0.500rem, 0.656rem - 0.173vw, 0.615rem);
+  --step--1: clamp(0.750rem, 0.796rem - 0.052vw, 0.784rem);
+  --step-0: clamp(1.000rem, 0.956rem + 0.188vw, 1.125rem);
+  --step-1: clamp(1.275rem, 1.130rem + 0.620vw, 1.688rem);
+  --step-2: clamp(1.626rem, 1.307rem + 1.361vw, 2.531rem);
+  --step-3: clamp(2.073rem, 1.466rem + 2.590vw, 3.797rem);
+  --step-4: clamp(2.643rem, 1.568rem + 4.586vw, 5.695rem);
+  --step-5: clamp(3.369rem, 1.548rem + 7.773vw, 8.543rem);
+  --step-6: clamp(4.296rem, 1.297rem + 12.798vw, 12.814rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --section: clamp(4rem, 8vw, 7rem);
+  --measure: 68ch;
+  --leading: 1.6;
   --radius: 6px;
   --border: 3px solid var(--text);
   --shadow: 5px 5px 0 var(--text);
-  --space: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --h-case: uppercase;
+  --h-weight: 400;
+  --h-tracking: 0.02em;
+  --h-leading: 1.0;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); color: var(--text); }
-body { margin: 0; font-family: var(--font-body); line-height: 1.6; font-size: 1.0625rem; }
+body { margin: 0; font-family: var(--font-body); font-size: var(--step-0); line-height: var(--leading); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--h-weight); text-transform: var(--h-case);
+  letter-spacing: var(--h-tracking); line-height: var(--h-leading); margin: 0 0 .4em; }
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+small, .small { font-size: var(--step--1); }
+p { max-width: var(--measure); }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .2em; }
 ::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1.0;
-  margin: 0 0 .4em;
-}
-h1 { font-size: clamp(2.75rem, 1.2rem + 7vw, 7.5rem); }
-h2 { font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem); }
-
-.card {
-  background: var(--bg);
-  border: var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: var(--space);
-}
-
-.btn {
-  font: inherit; font-family: var(--font-display);
-  background: var(--accent); color: var(--on-accent);
-  border: var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: .8em 1.4em; cursor: pointer;
-  text-transform: uppercase; letter-spacing: 0.02em;
-}
-.btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* background system: halftone (Accent halftone dots that fade out across the top of the page.) */
+body { background-color: var(--bg); }
+body::before { content: ''; position: fixed; inset: 0 0 55% 0; pointer-events: none; z-index: -1;
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 30%, transparent 32%);
+  background-size: 14px 14px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1), transparent); mask-image: linear-gradient(to bottom, rgba(0,0,0,1), transparent); }
 ```

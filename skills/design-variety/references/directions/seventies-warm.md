@@ -13,14 +13,19 @@
 | Brown Room | `#2A180F` | `#F6E7C8` | `#F2A33A` | `#C0562B` | 13.9:1 | 8.2:1 |
 
 Accent is for large text, borders and fills (>= 3:1). Body text always uses `text`.
+Briefs also add `surface`, `muted` (>= 4.5:1) and `line`.
 
-## Fonts (Google Fonts)
+Generated palettes (OKLCH): themes light/dark; harmonies analogous, tinted-ground, complementary; accent hues orange, yellow, olive, red, crimson.
 
-- display **Bagel Fat One** + body **DM Sans**
-- display **Shrikhand** + body **Work Sans**
-- display **Abril Fatface** + body **Nunito Sans**
+## Fonts (Google Fonts, with fallback)
 
-## Tokens
+- display **Bagel Fat One** (display-sans) + body **DM Sans** (sans)
+- display **Shrikhand** (display-serif) + body **Work Sans** (sans)
+- display **Abril Fatface** (display-serif) + body **Nunito Sans** (sans)
+- display **Yeseva One** (display-serif) + body **Karla** (sans)
+- display **Ultra** (slab) + body **Figtree** (sans)
+
+## Shape tokens
 
 | Token | Value |
 |---|---|
@@ -46,11 +51,36 @@ Accent is for large text, borders and fills (>= 3:1). Body text always uses `tex
 - Pill tags in alternating palette colors
 - Wavy stripe dividers between sections
 
-## Layouts that fit
+## Components
+
+- **button**: Fat pill in accent with a second stripe color offset behind it
+- **card**: Rounded 40px block with a stripe band across the top
+- **nav**: Pill links; active pill is filled with a stripe
+- **form**: Pill-shaped fields on a cream surface
+- **table**: Rounded container with stripe header
+
+**Voice:** Groovy, warm, friendly; a wink of nostalgia without parody.
+
+**Imagery:** Stripe arcs, sunbursts, faded warm photography.
+
+## Skeletons that fit (wireframes in ../skeletons.md)
 
 - **bands**: Full-bleed horizontal bands of alternating color, each with a different internal layout
 - **asym-grid**: Asymmetric 12-col grid; hero text spans 8 cols, offset right, small note bottom-left
 - **magazine-grid**: Magazine grid: one large lead story, mixed-size secondary items, dateline strip
+- **zigzag-offset**: Staggered rows that alternate sides and change width; a connecting line runs between them
+- **shelf**: Store shelf: one hero product huge, then shelf rows of differently sized products
+
+## Backgrounds that fit (CSS in ../backgrounds.md)
+
+- **concentric**: Rings radiating from one corner in accent and secondary.
+- **sunburst**: Conic rays from a point above the hero, very low contrast.
+- **paper-grain**: Fine fractal noise over the ground, like uncoated paper.
+- **color-bands**: Sections alternate bg / surface / accent as full-bleed bands (set on sections, not body).
+
+**Type scales:** perfect-fourth (1.333), perfect-fifth (1.5), golden (1.618)
+
+**Densities:** regular, airy
 
 ## Motion
 
@@ -58,62 +88,68 @@ Easy and rolling: 400ms ease-in-out, gentle slides
 
 ## CSS starter
 
-Uses the first palette (Harvest) and first font pair; swap in the brief's choices.
-
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
-```
+First palette (Harvest), first font pair, first scale, density and background. Your brief's `design-contract/tokens.css` replaces this.
 
 ```css
+/* design-variety contract: seventies-warm / Harvest / seed None
+   Binding: no colors, fonts, radii or shadows outside these tokens. */
+@import url("https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;700&display=swap");
+
 :root {
   --bg: #F6E7C8;
+  --surface: #EDDBB6;
   --text: #3B2314;
-  --accent: #C2410C;          /* large text, borders, fills only */
-  --on-accent: #F6E7C8;      /* text on accent-filled buttons */
-  --secondary: #E3A72F;       /* decorative / muted, never body text */
-  --font-display: "Bagel Fat One", sans-serif;
-  --font-body: "DM Sans", sans-serif;
+  --muted: #7A5E4E;
+  --accent: #C2410C;
+  --on-accent: #FFFFFF;
+  --secondary: #E3A72F;
+  --line: #C2B396;
+  --font-display: "Bagel Fat One", Impact, "Arial Narrow Bold", sans-serif;
+  --font-body: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --step--2: clamp(0.633rem, 0.743rem - 0.122vw, 0.714rem);
+  --step--1: clamp(0.844rem, 0.846rem - 0.002vw, 0.845rem);
+  --step-0: clamp(1.000rem, 0.956rem + 0.188vw, 1.125rem);
+  --step-1: clamp(1.183rem, 1.072rem + 0.475vw, 1.500rem);
+  --step-2: clamp(1.400rem, 1.189rem + 0.900vw, 1.999rem);
+  --step-3: clamp(1.656rem, 1.301rem + 1.515vw, 2.665rem);
+  --step-4: clamp(1.960rem, 1.399rem + 2.392vw, 3.552rem);
+  --step-5: clamp(2.318rem, 1.468rem + 3.630vw, 4.735rem);
+  --step-6: clamp(2.743rem, 1.487rem + 5.361vw, 6.312rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --section: clamp(4rem, 8vw, 7rem);
+  --measure: 68ch;
+  --leading: 1.6;
   --radius: 40px;
   --border: none;
   --shadow: none;
-  --space: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --h-case: none;
+  --h-weight: 400;
+  --h-tracking: -0.01em;
+  --h-leading: 1.0;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); color: var(--text); }
-body { margin: 0; font-family: var(--font-body); line-height: 1.6; font-size: 1.0625rem; }
+body { margin: 0; font-family: var(--font-body); font-size: var(--step-0); line-height: var(--leading); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--h-weight); text-transform: var(--h-case);
+  letter-spacing: var(--h-tracking); line-height: var(--h-leading); margin: 0 0 .4em; }
+h1 { font-size: var(--step-5); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+small, .small { font-size: var(--step--1); }
+p { max-width: var(--measure); }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .2em; }
 ::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: -0.01em;
-  line-height: 1.0;
-  margin: 0 0 .4em;
-}
-h1 { font-size: clamp(2.75rem, 1.2rem + 7vw, 7.5rem); }
-h2 { font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem); }
-
-.card {
-  background: var(--bg);
-  border: var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: var(--space);
-}
-
-.btn {
-  font: inherit; font-family: var(--font-display);
-  background: var(--accent); color: var(--on-accent);
-  border: var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: .8em 1.4em; cursor: pointer;
-  text-transform: none; letter-spacing: -0.01em;
-}
-.btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* background system: concentric (Rings radiating from one corner in accent and secondary.) */
+body { background-color: var(--bg);
+  background-image: repeating-radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent) 0 18px,
+    transparent 18px 36px, color-mix(in srgb, var(--secondary) 12%, transparent) 36px 54px, transparent 54px 72px); }
 ```

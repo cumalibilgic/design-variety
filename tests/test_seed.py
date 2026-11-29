@@ -86,7 +86,11 @@ class BriefTests(unittest.TestCase):
             d = DIRECTIONS[b["direction"]]
             self.assertIn((b["fonts"]["display"], b["fonts"]["body"]), d["fonts"])
             self.assertIn(b["signature"], d["signatures"])
-            self.assertIn(b["palette"]["name"], [p[0] for p in d["palettes"]])
+            if b["palette"]["source"] == "curated":
+                self.assertIn(b["palette"]["name"], [p[0] for p in d["palettes"]])
+            else:  # generated palettes must respect the direction's generator profile
+                self.assertIn(b["theme"], d["palette_gen"]["themes"])
+                self.assertIn(b["palette"]["harmony"], d["palette_gen"]["harmonies"])
             self.assertGreaterEqual(seed.contrast(b["palette"]["on_accent"], b["palette"]["accent"]), 3.0)
 
     def test_errors(self):

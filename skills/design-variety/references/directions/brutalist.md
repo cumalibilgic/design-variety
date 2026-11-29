@@ -2,7 +2,7 @@
 
 > Raw, blunt, honest. Looks like a printed tool, not a startup.
 
-**Best for:** landing, tool, portfolio, blog
+**Best for:** landing, tool, portfolio, blog, community
 
 ## Palettes (contrast verified)
 
@@ -13,14 +13,19 @@
 | Concrete | `#D9D9D6` | `#0A0A0A` | `#E4002B` | `#0A0A0A` | 14.0:1 | 3.4:1 |
 
 Accent is for large text, borders and fills (>= 3:1). Body text always uses `text`.
+Briefs also add `surface`, `muted` (>= 4.5:1) and `line`.
 
-## Fonts (Google Fonts)
+Generated palettes (OKLCH): themes light/dark; harmonies neutral-plus-one, complementary, tinted-ground.
 
-- display **Space Grotesk** + body **JetBrains Mono**
-- display **Archivo Black** + body **IBM Plex Mono**
-- display **Bricolage Grotesque** + body **Space Mono**
+## Fonts (Google Fonts, with fallback)
 
-## Tokens
+- display **Space Grotesk** (sans) + body **JetBrains Mono** (mono)
+- display **Archivo Black** (display-sans) + body **IBM Plex Mono** (mono)
+- display **Bricolage Grotesque** (sans) + body **Space Mono** (mono)
+- display **Dela Gothic One** (display-sans) + body **Martian Mono** (mono)
+- display **Anton** (display-sans) + body **Courier Prime** (slab)
+
+## Shape tokens
 
 | Token | Value |
 |---|---|
@@ -45,12 +50,39 @@ Accent is for large text, borders and fills (>= 3:1). Body text always uses `tex
 - Buttons that physically shift (translate 4px) as their shadow collapses on press
 - Bracketed index numbers [01] [02] as the recurring graphic motif
 - A raw marquee strip with hard borders
+- Visible HTML-ish labels (<section>, href=) printed next to blocks
 
-## Layouts that fit
+## Components
+
+- **button**: Rectangular, 3px border, hard offset shadow; on :active translate(4px,4px) and drop the shadow
+- **card**: Not a card: a bordered block with a [NN] label in the corner and no padding inside the border's top-left
+- **nav**: Bordered strip of plain links separated by vertical rules; current page in inverted colors
+- **form**: Thick-bordered inputs, monospace labels ABOVE in uppercase, error text in accent with '!' prefix
+- **table**: Full grid lines, header in inverted colors, monospace cells
+
+**Voice:** Blunt, short, a bit funny. Sentences under 10 words. No marketing adjectives.
+
+**Imagery:** No icons. Use [NN] numbers, arrows (->), raw photos with thick borders, or nothing.
+
+## Skeletons that fit (wireframes in ../skeletons.md)
 
 - **asym-grid**: Asymmetric 12-col grid; hero text spans 8 cols, offset right, small note bottom-left
 - **index-rows**: Index/table-of-contents: full-width list rows with hover reveal instead of cards
 - **poster**: Poster composition: one huge headline, tiny supporting text, big empty space
+- **marquee-grid**: A giant running marquee as the hero, then a dense uneven grid
+- **terminal-stream**: One prompt/log stream as the page, with a thin status column
+
+## Backgrounds that fit (CSS in ../backgrounds.md)
+
+- **flat**: One solid color. Character comes from type and layout, not the background.
+- **dot-grid**: Small dots on a 24px grid, like engineering paper.
+- **line-grid**: Two layered grids (24px minor, 120px major), blueprint style.
+- **hatch**: Thin 45deg hatching, like an engraving or a print shop proof.
+- **duotone-split**: A hard-edged vertical split: one third secondary/accent field, two thirds ground.
+
+**Type scales:** perfect-fifth (1.5), golden (1.618), octave (2.0)
+
+**Densities:** compact, uneven, regular
 
 ## Motion
 
@@ -58,62 +90,66 @@ Almost none; crisp instant state changes, the press-shift is the only animation
 
 ## CSS starter
 
-Uses the first palette (Raw Paper) and first font pair; swap in the brief's choices.
-
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-```
+First palette (Raw Paper), first font pair, first scale, density and background. Your brief's `design-contract/tokens.css` replaces this.
 
 ```css
+/* design-variety contract: brutalist / Raw Paper / seed None
+   Binding: no colors, fonts, radii or shadows outside these tokens. */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap");
+
 :root {
   --bg: #F2F0E6;
+  --surface: #E7E4D9;
   --text: #111111;
-  --accent: #FF3B00;          /* large text, borders, fills only */
-  --on-accent: #111111;      /* text on accent-filled buttons */
-  --secondary: #0038FF;       /* decorative / muted, never body text */
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "JetBrains Mono", monospace;
+  --muted: #686868;
+  --accent: #FF3B00;
+  --on-accent: #111111;
+  --secondary: #0038FF;
+  --line: #BEBCB2;
+  --font-display: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "JetBrains Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  --step--2: clamp(0.500rem, 0.656rem - 0.173vw, 0.615rem);
+  --step--1: clamp(0.750rem, 0.796rem - 0.052vw, 0.784rem);
+  --step-0: clamp(1.000rem, 0.956rem + 0.188vw, 1.125rem);
+  --step-1: clamp(1.275rem, 1.130rem + 0.620vw, 1.688rem);
+  --step-2: clamp(1.626rem, 1.307rem + 1.361vw, 2.531rem);
+  --step-3: clamp(2.073rem, 1.466rem + 2.590vw, 3.797rem);
+  --step-4: clamp(2.643rem, 1.568rem + 4.586vw, 5.695rem);
+  --step-5: clamp(3.369rem, 1.548rem + 7.773vw, 8.543rem);
+  --step-6: clamp(4.296rem, 1.297rem + 12.798vw, 12.814rem);
+  --space-1: 0.1875rem;
+  --space-2: 0.375rem;
+  --space-3: 0.75rem;
+  --space-4: 1.125rem;
+  --space-5: 1.875rem;
+  --space-6: 3rem;
+  --section: clamp(2rem, 4vw, 3.5rem);
+  --measure: 80ch;
+  --leading: 1.45;
   --radius: 0;
   --border: 3px solid var(--text);
   --shadow: 6px 6px 0 var(--text);
-  --space: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --h-case: uppercase;
+  --h-weight: 700;
+  --h-tracking: -0.02em;
+  --h-leading: 0.95;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); color: var(--text); }
-body { margin: 0; font-family: var(--font-body); line-height: 1.6; font-size: 1.0625rem; }
+body { margin: 0; font-family: var(--font-body); font-size: var(--step-0); line-height: var(--leading); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--h-weight); text-transform: var(--h-case);
+  letter-spacing: var(--h-tracking); line-height: var(--h-leading); margin: 0 0 .4em; }
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+small, .small { font-size: var(--step--1); }
+p { max-width: var(--measure); }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .2em; }
 ::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 0.95;
-  margin: 0 0 .4em;
-}
-h1 { font-size: clamp(2.75rem, 1.2rem + 7vw, 7.5rem); }
-h2 { font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem); }
-
-.card {
-  background: var(--bg);
-  border: var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: var(--space);
-}
-
-.btn {
-  font: inherit; font-family: var(--font-display);
-  background: var(--accent); color: var(--on-accent);
-  border: var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: .8em 1.4em; cursor: pointer;
-  text-transform: uppercase; letter-spacing: -0.02em;
-}
-.btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* background system: flat (One solid color. Character comes from type and layout, not the background.) */
+body { background: var(--bg); }
 ```
