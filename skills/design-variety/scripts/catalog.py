@@ -698,7 +698,7 @@ CONTEXTS = {
         "prefer": ["playful-geometric", "memphis-80s", "comic-pop", "seventies-warm", "paper-handmade",
                    "risograph", "bauhaus", "soft-organic"],
         "avoid": ["dark-luxe", "newsprint", "retro-terminal", "cyber-neon", "wabi-sabi", "scholarly",
-                  "blueprint", "glass-aurora", "art-deco", "swiss", "brutalist", "vaporwave"],
+                  "blueprint", "glass-aurora", "art-deco", "swiss", "brutalist", "vaporwave", "editorial"],
         "theme": "light",
     },
     "legal": {

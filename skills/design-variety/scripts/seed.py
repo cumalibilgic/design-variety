@@ -330,8 +330,13 @@ def build_brief(seed=None, direction=None, ptype=None, theme=None, avoid=(), mem
         pool = [d for d in DIRECTIONS if eligible(d)]
         if not pool:
             raise ValueError("No direction matches those filters.")
-        # context suitability outranks memory: drop unsuitable first, then recent ones
-        cands = [d for d in pool if weights[d] > 0] or pool
+        # context suitability outranks memory. A matched sector (kids, legal, ...) narrows the
+        # pool to the directions it prefers; moods only re-weight. Then drop recent picks.
+        # Several sectors (kids + education): the intersection is the most specific fit.
+        prefs = [set(CONTEXTS[c]["prefer"]) for c in ctx]
+        sector_ok = (set.intersection(*prefs) or set.union(*prefs)) if prefs else set()
+        cands = [d for d in pool if d in sector_ok and weights[d] > 0] if sector_ok else []
+        cands = cands or [d for d in pool if weights[d] > 0] or pool
         stale = set(avoid) | _recent(memory, "direction", AVOID["direction"])
         cands = _prefer_fresh(cands, stale)
         name = rng.choices(cands, weights=[weights[d] or 1.0 for d in cands], k=1)[0]
@@ -499,7 +504,7 @@ def render(b):
     return "\n".join(out)
 
 
-def main(argv=None):
+def build_parser():
     ap = argparse.ArgumentParser(description="Random, coherent, binding design brief.")
     ap.add_argument("--seed", type=int)
     ap.add_argument("--direction")
@@ -517,7 +522,19 @@ def main(argv=None):
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--dark", action="store_true")
     g.add_argument("--light", action="store_true")
-    a = ap.parse_args(argv)
+    return ap
+
+
+def brief_kwargs(a, memory=()):
+    """build_brief() keyword arguments from parsed CLI args."""
+    return dict(seed=a.seed, direction=a.direction, ptype=a.ptype,
+                theme="dark" if a.dark else "light" if a.light else None, memory=list(memory),
+                context=a.context, project=a.project, palette_mode=a.palette_mode,
+                skeleton=a.skeleton, background=a.background)
+
+
+def main(argv=None):
+    a = build_parser().parse_args(argv)
 
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -533,16 +550,12 @@ def main(argv=None):
             print(f"{k:18} {', '.join(v['types']):50} {v['vibe']}")
         return 0
 
-    theme = "dark" if a.dark else "light" if a.light else None
     memory = []
     if a.remember:
         prev = find_project(a.project)
         memory = prev.get("memory", []) if prev else load_history()
-    kwargs = dict(seed=a.seed, direction=a.direction, ptype=a.ptype, theme=theme, memory=memory,
-                  context=a.context, project=a.project, palette_mode=a.palette_mode,
-                  skeleton=a.skeleton, background=a.background)
     try:
-        brief = build_brief(**kwargs)
+        brief = build_brief(**brief_kwargs(a, memory))
     except ValueError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
