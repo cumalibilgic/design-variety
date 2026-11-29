@@ -1,60 +1,142 @@
 <!DOCTYPE html>
-<!-- Brief: python3 skills/design-variety/scripts/seed.py --direction dark-luxe --type landing --seed 11 -->
+<!-- Brief: python3 skills/design-variety/scripts/seed.py --direction dark-luxe --type landing --palette curated --skeleton filmstrip --background vignette-grain --seed 6 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Karga Reserve - dark luxe</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#14090C; --text:#F0E3D8; --accent:#C9A27A; --on-accent:#14090C; --secondary:#3A1A22;
-    --font-display:"Italiana","Cardo","Gelasio",Georgia,serif; --font-body:"Work Sans","DM Sans",Inter,sans-serif;
-    --line:1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
-  * { box-sizing: border-box; }
-  body { margin:0; background:radial-gradient(1200px 600px at 70% -10%, #2a1118 0%, var(--bg) 60%); color:var(--text);
-         font-family:var(--font-body); line-height:1.75; font-weight:400; }
-  ::selection { background:var(--accent); color:var(--on-accent); }
-  .micro { font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:1.2rem; }
-  nav { display:flex; justify-content:space-between; align-items:center; padding:28px 64px; border-bottom:var(--line); }
-  .logo { font-family:var(--font-display); font-size:1.7rem; letter-spacing:.3em; }
-  nav a { color:var(--text); text-decoration:none; font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; margin-left:40px; opacity:.8; }
-  nav a:hover { color:var(--accent); opacity:1; }
-  .hero { padding:140px 64px 120px; max-width:1100px; }
-  h1 { font-family:var(--font-display); font-weight:400; font-size:clamp(3rem, 2rem + 5vw, 7rem); line-height:1.05; letter-spacing:.02em; margin:0 0 2rem; }
-  .hero p { max-width:46ch; opacity:.8; margin:0 0 3rem; }
-  .btn { display:inline-block; border:var(--line); color:var(--accent); padding:1.1em 2.6em; text-decoration:none; font-size:.72rem;
-         letter-spacing:.3em; text-transform:uppercase; transition:background .6s ease, color .6s ease; }
-  .btn:hover { background:var(--accent); color:var(--on-accent); }
-  .btn:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-  .rule { height:1px; background:var(--accent); width:0; margin:0 64px; opacity:.5; animation:draw 1.6s .2s ease-out forwards; }
-  @keyframes draw { to { width:calc(100% - 128px); } }
-  .strip { display:flex; gap:2px; overflow-x:auto; scroll-snap-type:x mandatory; padding:80px 64px; }
-  .lot { flex:0 0 min(80vw, 420px); scroll-snap-align:start; border:var(--line); padding:40px 36px 44px; position:relative; }
-  .lot .no { font-family:var(--font-display); font-size:4rem; color:var(--accent); opacity:.5; line-height:1; }
-  .lot h3 { font-family:var(--font-display); font-weight:400; font-size:2.1rem; margin:.8rem 0 .4rem; letter-spacing:.04em; }
-  .lot p { margin:0; opacity:.75; font-size:.95rem; }
-  .lot .meta { margin-top:1.6rem; padding-top:1rem; border-top:var(--line); font-size:.72rem; letter-spacing:.25em; text-transform:uppercase; color:var(--accent); }
-  footer { padding:40px 64px 56px; border-top:var(--line); display:flex; justify-content:space-between; font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; opacity:.7; }
-  @media (max-width:700px){ nav,.hero,.strip,footer{padding-left:24px;padding-right:24px} .rule{margin:0 24px} nav a{margin-left:16px} }
-  @media (prefers-reduced-motion:reduce){ .rule{animation:none;width:calc(100% - 128px)} }
+/* dv:tokens:start */
+/* design-variety contract: dark-luxe / Bordeaux / seed 6
+   Binding: no colors, fonts, radii or shadows outside these tokens. */
+@import url("https://fonts.googleapis.com/css2?family=Italiana&family=Work+Sans:wght@400;700&display=swap");
+
+:root {
+  --bg: #14090C;
+  --surface: #201216;
+  --text: #F0E3D8;
+  --muted: #8A7E74;
+  --accent: #C9A27A;
+  --on-accent: #14090C;
+  --secondary: #3A1A22;
+  --line: #413336;
+  --font-display: "Italiana", Georgia, "Times New Roman", serif;
+  --font-body: "Work Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --step--2: clamp(0.430rem, 0.602rem - 0.191vw, 0.557rem);
+  --step--1: clamp(0.695rem, 0.764rem - 0.077vw, 0.746rem);
+  --step-0: clamp(1.000rem, 0.956rem + 0.188vw, 1.125rem);
+  --step-1: clamp(1.340rem, 1.171rem + 0.722vw, 1.820rem);
+  --step-2: clamp(1.795rem, 1.390rem + 1.727vw, 2.945rem);
+  --step-3: clamp(2.406rem, 1.575rem + 3.545vw, 4.765rem);
+  --step-4: clamp(3.223rem, 1.643rem + 6.741vw, 7.710rem);
+  --step-5: clamp(4.319rem, 1.447rem + 12.254vw, 12.475rem);
+  --step-6: clamp(5.787rem, 0.717rem + 21.631vw, 20.185rem);
+  --space-1: 0.375rem;
+  --space-2: 0.75rem;
+  --space-3: 1.5rem;
+  --space-4: 2.25rem;
+  --space-5: 3.75rem;
+  --space-6: 6rem;
+  --section: clamp(6rem, 12vw, 12rem);
+  --measure: 60ch;
+  --leading: 1.7;
+  --radius: 0;
+  --border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  --shadow: none;
+  --h-case: none;
+  --h-weight: 400;
+  --h-tracking: 0.02em;
+  --h-leading: 1.1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); }
+body { margin: 0; min-height: 100vh; font-family: var(--font-body); font-size: var(--step-0); line-height: var(--leading); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--h-weight); text-transform: var(--h-case);
+  letter-spacing: var(--h-tracking); line-height: var(--h-leading); margin: 0 0 .4em; }
+h1 { font-size: var(--step-3); }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+small, .small { font-size: var(--step--1); }
+p { max-width: var(--measure); }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .2em; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* background system: vignette-grain (Dark edges plus grain; cinematic and quiet.) */
+body { background-color: var(--bg);
+  background-image: radial-gradient(ellipse at 50% 30%, transparent 40%, rgba(0,0,0,.5)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* dv:tokens:end */
+</style>
+<style>
+  .micro { font-size: var(--step--1); text-transform: uppercase; letter-spacing: .28em; color: var(--accent); }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: var(--space-4) var(--space-5); border-bottom: var(--border); }
+  .mono { width: 44px; height: 44px; display: grid; place-items: center; border: var(--border); font-family: var(--font-display); font-size: var(--step-2); color: var(--accent); }
+  .bar nav a { font-size: var(--step--1); text-transform: uppercase; letter-spacing: .28em; text-decoration: none; margin-left: var(--space-4); }
+  .bar nav a:hover { color: var(--accent); }
+  .counter { font-size: var(--step--1); letter-spacing: .2em; color: var(--muted); }
+  .strip { display: flex; gap: var(--space-5); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-6) var(--space-5);
+           scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+  .frame { flex: 0 0 min(78vw, 460px); scroll-snap-align: start; display: flex; flex-direction: column; gap: var(--space-3); }
+  .frame.open { flex-basis: min(86vw, 760px); justify-content: flex-end; min-height: 62vh; }
+  .open h1 { font-size: var(--step-4); margin: 0; max-width: 12ch; }
+  .open p { color: var(--muted); max-width: 40ch; }
+  .rule { height: 1px; background: var(--accent); transform-origin: left; animation: draw 1.4s ease-out both; }
+  @keyframes draw { from { transform: scaleX(0); } }
+  .plate { aspect-ratio: 3 / 4; border: var(--border);
+           background: radial-gradient(ellipse at 40% 35%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+                       linear-gradient(170deg, var(--secondary), var(--bg) 80%); }
+  .plate.wide { aspect-ratio: 4 / 3; }
+  .frame h2 { font-size: var(--step-3); margin: 0; }
+  .notes { color: var(--muted); font-size: var(--step--1); letter-spacing: .08em; }
+  .ghost { font: inherit; font-size: var(--step--1); text-transform: uppercase; letter-spacing: .3em; color: var(--text); background: transparent;
+           border: 1px solid var(--accent); padding: 1.1em 2.2em; cursor: pointer; align-self: flex-start; min-height: 44px;
+           transition: background .6s ease-out, color .6s ease-out; }
+  .ghost:hover, .ghost:focus-visible { background: var(--accent); color: var(--on-accent); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-4); margin: 0; }
+  dt { color: var(--muted); font-size: var(--step--1); text-transform: uppercase; letter-spacing: .2em; }
+  dd { margin: 0; }
+  footer { display: flex; justify-content: space-between; padding: var(--space-4) var(--space-5) var(--space-5); border-top: var(--border); color: var(--muted); font-size: var(--step--1); letter-spacing: .2em; text-transform: uppercase; }
+  @media (max-width: 700px) { .bar nav { display: none; } .strip { padding: var(--space-5) var(--space-3); } }
 </style>
 </head>
 <body>
-  <nav><div class="logo">KARGA</div><div><a href="#">The Lots</a><a href="#">Membership</a><a href="#">Atelier</a></div></nav>
-  <section class="hero">
-    <span class="micro">Reserve Subscription</span>
-    <h1>Rare lots,<br>quietly delivered.</h1>
-    <p>Four microlots a year, roasted in editions of two hundred bags. Numbered, signed, and sent to members only.</p>
-    <a class="btn" href="#">Request membership</a>
-  </section>
-  <div class="rule"></div>
-  <section class="strip">
-    <article class="lot"><div class="no">I</div><span class="micro" style="margin-top:1.2rem">Winter &middot; Edition 01</span><h3>Gesha Natural</h3><p>Panama, Boquete. Jasmine, bergamot, a long honeyed finish.</p><div class="meta">200 bags &middot; 1,900 m</div></article>
-    <article class="lot"><div class="no">II</div><span class="micro" style="margin-top:1.2rem">Spring &middot; Edition 02</span><h3>Sidama Washed</h3><p>Ethiopia, Bensa. White peach, tea rose, bright and clean.</p><div class="meta">200 bags &middot; 2,100 m</div></article>
-    <article class="lot"><div class="no">III</div><span class="micro" style="margin-top:1.2rem">Summer &middot; Edition 03</span><h3>Pink Bourbon</h3><p>Colombia, Huila. Red berries, cacao nib, a silken body.</p><div class="meta">200 bags &middot; 1,800 m</div></article>
-  </section>
-  <footer><span>Karga Reserve</span><span>Izmir &middot; By invitation</span></footer>
+  <header class="bar"><div class="mono" aria-label="Karga monogram">K</div>
+    <nav aria-label="Main"><a href="#lots">The lots</a><a href="#membership">Membership</a><a href="#atelier">Atelier</a></nav>
+    <span class="counter">01 / 05 &rarr;</span></header>
+
+  <main class="strip" id="lots" aria-label="Reserve lots, scroll sideways">
+    <section class="frame open">
+      <span class="micro">Reserve subscription</span>
+      <div class="rule"></div>
+      <h1>Rare lots, quietly delivered.</h1>
+      <p>Four microlots a year, roasted in editions of two hundred bags. Numbered, signed, and sent to members only.</p>
+      <button class="ghost" type="button">Request membership</button>
+    </section>
+    <article class="frame">
+      <div class="plate" role="img" aria-label="Guji cherries at dusk"></div>
+      <span class="micro">Lot I</span><div class="rule"></div>
+      <h2>Guji, Ethiopia</h2><p class="notes">Jasmine, bergamot, white peach. 2,150 m. Natural.</p>
+    </article>
+    <article class="frame">
+      <div class="plate wide" role="img" aria-label="Pickers in Huila"></div>
+      <span class="micro">Lot II</span><div class="rule"></div>
+      <h2>Huila, Colombia</h2><p class="notes">Red apple, panela, cacao nib. 1,780 m. Washed.</p>
+    </article>
+    <article class="frame">
+      <div class="plate" role="img" aria-label="Terraces in Yemen"></div>
+      <span class="micro">Lot III</span><div class="rule"></div>
+      <h2>Haraz, Yemen</h2><p class="notes">Dried fig, cardamom, tobacco leaf. 2,300 m. Natural.</p>
+    </article>
+    <section class="frame" id="membership">
+      <span class="micro">Membership</span><div class="rule"></div>
+      <h2>Two lots a month</h2>
+      <dl><dt>Edition</dt><dd>200 bags per lot</dd><dt>Price</dt><dd>38 &euro; monthly</dd><dt>Leave</dt><dd>Whenever you wish</dd></dl>
+      <button class="ghost" type="button">Reserve a place</button>
+    </section>
+  </main>
+
+  <footer id="atelier"><span>Karga Atelier &middot; Izmir</span><span>By appointment</span></footer>
 </body>
 </html>
